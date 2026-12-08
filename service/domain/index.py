@@ -100,6 +100,10 @@ def normalize(raw):
 def answer(db, raw):
     request = normalize(raw)
     shelf = releases.head(db, request["shelf"])
+    # Timed rotation may be due even if the clock was moved through another
+    # entry point; cut over atomically before building the answer.
+    if releases.activate_due(db, shelf):
+        shelf = releases.head(db, request["shelf"])
     reader = audiences.require(db, shelf, request["actor"], request["channel"])
     visible, excluded, _ = candidates(db, shelf, reader, request["query"])
     decision, references = decisions.compile_answer(request["query"], visible, reader, request["channel"],

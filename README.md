@@ -9,6 +9,7 @@ python3 --version
 python3 -m unittest
 python3 -m service actions
 python3 -m service --db state/demo.sqlite3 demo
+python3 -m service --db state/rotation.sqlite3 demo --scenario fixtures/rotation.json
 python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 snapshot state/demo-backup.sqlite3
 python3 -m service inspect-snapshot state/demo-backup.sqlite3
@@ -44,12 +45,13 @@ service/             业务服务包
   domain/           持久化业务状态、约束和计算
     audiences.py       Maintain current audience profiles with sponsor and channel constraints.
     decisions.py       Use structured domain evidence and preserve exact quoted provenance.
-    desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
+    desk.py            Capture follow-up questions, issue numbered copies, verify attestations and reconcile pending copies after rotation.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
-    releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
+    releases.py        Stage immutable source snapshots, schedule clock-slice cutovers and activate due editions atomically.
+    rotation.py        Advance the evidence clock / run scheduler ticks and wire cutover to copy reconciliation.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含 test_scheduled_rotation.py）
+fixtures/            演示步骤及可复用业务示例输入（demo.json 为日班流程，rotation.json 为定时换版流程）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
