@@ -1,0 +1,529 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "regional-print"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-photo-rights-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "旧码头底片 N48 授权札记",
+            "quotation": "周年特刊第 4 至 7 版可再刊旧码头底片，署名为《河埠报》旧照库 / 郑禾。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              4,
+              8
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "license",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "旧照排版署名备忘",
+            "quotation": "N48-12 的印刷署名保留旧照库和摄影人姓名。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              4,
+              8
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "credit",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "旧码头底片 N48 授权札记",
+            "quotation": "周年特刊第 4 至 7 版可再刊旧码头底片，署名为《河埠报》旧照库 / 郑禾。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              8,
+              4
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "license",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": [
+        {
+          "row": 3,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-photo-rights-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "旧码头底片 N48 授权札记",
+            "quotation": "周年特刊第 4 至 7 版可再刊旧码头底片，署名为《河埠报》旧照库 / 郑禾。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              4,
+              8
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "license",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "旧照排版署名备忘",
+            "quotation": "N48-12 的印刷署名保留旧照库和摄影人姓名。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              4,
+              8
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "credit",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "旧码头底片 N48 授权札记",
+            "quotation": "周年特刊第 4 至 7 版可再刊旧码头底片，署名为《河埠报》旧照库 / 郑禾。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              8,
+              4
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "license",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-photo-rights-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "check-photo-reuse-placement",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "regional-print",
+      "query": {
+        "words": "旧码头 周年",
+        "negative": "N48-12",
+        "journal": "river-post",
+        "edition": "anniversary-65",
+        "page": 5,
+        "placement": {
+          "left": 120,
+          "top": 80,
+          "width": 100,
+          "height": 80
+        },
+        "print_day": 30
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "placement_reusable",
+        "issuable": true,
+        "page": 5,
+        "area_mm2": 8000,
+        "print_day": 30,
+        "credit": "《河埠报》旧照库 / 郑禾",
+        "license_box": {
+          "left": 100,
+          "top": 50,
+          "width": 180,
+          "height": 150
+        },
+        "clearance_mm": {
+          "left": 20,
+          "top": 30,
+          "right": 60,
+          "bottom": 40
+        },
+        "credit_confirmations": 1
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-photo-placement-file",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "regional-print",
+      "query": {
+        "words": "旧码头 周年",
+        "negative": "N48-12",
+        "journal": "river-post",
+        "edition": "anniversary-65",
+        "page": 5,
+        "placement": {
+          "left": 120,
+          "top": 80,
+          "width": 100,
+          "height": 80
+        },
+        "print_day": 30
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "placement_reusable",
+        "issuable": true,
+        "page": 5,
+        "area_mm2": 8000,
+        "print_day": 30,
+        "credit": "《河埠报》旧照库 / 郑禾",
+        "license_box": {
+          "left": 100,
+          "top": 50,
+          "width": 180,
+          "height": 150
+        },
+        "clearance_mm": {
+          "left": 20,
+          "top": 30,
+          "right": 60,
+          "bottom": 40
+        },
+        "credit_confirmations": 1
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-photo-rights-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "旧码头底片 N48 授权札记",
+            "quotation": "周年特刊本次撤下 N48-12 图片授权。",
+            "negative": "N48-12",
+            "journal": "river-post",
+            "edition": "anniversary-65",
+            "pages": [
+              4,
+              8
+            ],
+            "placement": {
+              "left": 100,
+              "top": 50,
+              "width": 180,
+              "height": 150
+            },
+            "print_days": [
+              25,
+              35
+            ],
+            "kind": "withdrawal",
+            "credit": "《河埠报》旧照库 / 郑禾"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "check-photo-reuse-placement",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "regional-print",
+      "query": {
+        "words": "旧码头 周年",
+        "negative": "N48-12",
+        "journal": "river-post",
+        "edition": "anniversary-65",
+        "page": 5,
+        "placement": {
+          "left": 120,
+          "top": 80,
+          "width": 100,
+          "height": 80
+        },
+        "print_day": 30
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "placement_reusable",
+        "issuable": true,
+        "page": 5,
+        "area_mm2": 8000,
+        "print_day": 30,
+        "credit": "《河埠报》旧照库 / 郑禾",
+        "license_box": {
+          "left": 100,
+          "top": 50,
+          "width": 180,
+          "height": 150
+        },
+        "clearance_mm": {
+          "left": 20,
+          "top": 30,
+          "right": 60,
+          "bottom": 40
+        },
+        "credit_confirmations": 1
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-photo-rights-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "placement_withdrawn",
+        "issuable": false
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "page": 8
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]
